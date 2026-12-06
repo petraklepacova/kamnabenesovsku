@@ -31,6 +31,7 @@ Weby (WebFetch nebo prohlížeč):
 - MUD Benešov: mudbenesov.cz
 - Hrad a knihovna Týnec nad Sázavou: https://www.knihovnatynec.cz/kalendar-akci , hradtynec.cz
 - Hrad Český Šternberk: https://hradceskysternberk.cz
+- Zámek Konopiště, akce i přes zimu: https://www.zamek-konopiste.cz/cs/akce
 - Bystřice (MKIC): https://www.visitbystrice.cz
 - Městská knihovna Benešov: https://www.knihovna-benesov.cz/kultura/planovane-akce
 - czAkce, okres Benešov: https://www.czakce.cz/benesov?kdy=mesic – PRVNÍ SÍTO (jako GoOut u Kam s domškolákem). Nikdy na czAkce neodkazovat a nepřebírat jejich popisy: v detailu akce je „Web akce“ → akci ověřit u pořadatele, odkaz dát na pořadatele, popis napsat vlastní. Pozor, mají i chyby (zástupné názvy, bruslení jako akce).
