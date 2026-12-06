@@ -33,8 +33,9 @@ Weby (WebFetch nebo prohlížeč):
 - Hrad Český Šternberk: https://hradceskysternberk.cz
 - Bystřice (MKIC): https://www.visitbystrice.cz
 - Městská knihovna Benešov: https://www.knihovna-benesov.cz/kultura/planovane-akce
-- czAkce, okres Benešov: https://www.czakce.cz/benesov?kdy=mesic – nejširší přehled celého okresu (Vlašim, Neveklov, Týnec, DDM, ZUŠ, výstavy); detail /kalendarni-akce/ČÍSLO; začínat sběr tady
-- Kalendář města Benešov: benesov-city.cz (DDM, ZUŠ, sbory; czAkce z něj přebírá)
+- czAkce, okres Benešov: https://www.czakce.cz/benesov?kdy=mesic – PRVNÍ SÍTO (jako GoOut u Kam s domškolákem). Nikdy na czAkce neodkazovat a nepřebírat jejich popisy: v detailu akce je „Web akce“ → akci ověřit u pořadatele, odkaz dát na pořadatele, popis napsat vlastní. Pozor, mají i chyby (zástupné názvy, bruslení jako akce).
+- Kalendář města Benešov: https://benesov-city.cz/kalendar-udalosti (DDM, ZUŠ, sbory, KIC)
+- ZUŠ Josefa Suka Benešov – vánoční koncerty po regionu: zusbenesov.cz, Aktuality
 - Kalendář města Vlašim: mesto-vlasim.cz/kalendar-akci
 - Kudy z nudy (Benešov a okolí), GoOut (Týnec nad Sázavou)
 - Votice (MKC: kino, klášter, výstavy): https://www.mkcvotice.cz/ap/kdy=6 – detail akce má adresu /nazev/a-ČÍSLO; výpis někdy nenačte odkazy, pak je vzít z titulní stránky
