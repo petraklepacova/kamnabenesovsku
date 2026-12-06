@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kam v Benešově — akce v Benešově a okolí na každý týden</title>
+<meta name="description" content="Týdenní výběr akcí v Benešově a okolí: divadlo, kino, trhy, dílny, výlety. Pro rodiny s dětmi i pro dospělé. Nový výběr každý týden.">
+<meta property="og:title" content="Kam v Benešově">
+<meta property="og:description" content="Akce v Benešově a okolí na každý týden.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stejná stavba jako kamsdomskolakem.cz: jeden sloupec, lepicí filtr, týdny jako sekce, položky jako řádky.
+   Barvy: modrá a zlatá (barvy Benešova). Znak ani logo města se nepoužívají. */
+:root{
+  --bg:#f6f7fb; --paper:#ffffff; --ink:#131a35; --muted:#58607f; --line:#d8ddec;
+  --blue:#1838a8; --blue-ink:#ffffff; --blue-bg:#e6ebfa; --gold:#f2c230; --gold-ink:#7a5a00;
+  --free:#2f6f4e; --free-bg:#e4f0e8; --chip:#e7eaf4; --chip-on:#131a35; --chip-on-ink:#f6f7fb; --kid:#c23f22;
+  --display:"Archivo",ui-sans-serif,system-ui,sans-serif; --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0c1230; --paper:#141c44; --ink:#eef1fb; --muted:#a6afd2; --line:#27316a;
+  --blue:#8ea6ff; --blue-ink:#0c1230; --blue-bg:#1a2558; --gold:#f2c230; --gold-ink:#f6d56a;
+  --free:#8fcfa8; --free-bg:#1d3a2c; --chip:#1c2552; --chip-on:#eef1fb; --chip-on-ink:#0c1230; --kid:#ff8a6b; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0c1230; --paper:#141c44; --ink:#eef1fb; --muted:#a6afd2; --line:#27316a;
+  --blue:#8ea6ff; --blue-ink:#0c1230; --blue-bg:#1a2558; --gold:#f2c230; --gold-ink:#f6d56a;
+  --free:#8fcfa8; --free-bg:#1d3a2c; --chip:#1c2552; --chip-on:#eef1fb; --chip-on-ink:#0c1230; --kid:#ff8a6b; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding:0 16px 64px;border-top:6px solid var(--gold)}
+.wrap{max-width:720px;margin:0 auto}
+header{padding-block:36px 20px}
+h1{font-family:var(--display);font-size:clamp(36px,6vw,50px);font-weight:800;line-height:1.02;margin:0 0 10px;letter-spacing:-.02em;color:var(--blue);text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:56ch}
+.meta{font-size:13px;color:var(--muted);margin-top:12px}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.group .lab{font-size:13px;color:var(--muted);margin-right:2px}
+button.chip{font:inherit;font-size:15px;font-weight:600;border:0;background:var(--chip);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+button.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+button.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section.week{padding-block:28px 8px}
+h2{font-family:var(--display);font-size:23px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+h2 small{font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);margin-left:8px}
+.item{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;padding-block:16px;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.when{font-family:var(--display);font-weight:800;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
+.when span{display:block;font-family:var(--body);font-weight:400;font-size:13.5px;color:var(--muted)}
+.what{min-width:0}
+.what h3{font-family:var(--body);font-size:18px;font-weight:600;margin:0;line-height:1.3}
+.what h3 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.what h3 a:hover{border-color:var(--blue)}
+.why{margin:4px 0 6px}
+.facts{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+.facts .free{color:var(--free);background:var(--free-bg);padding:0 7px;border-radius:4px;font-weight:600}
+.facts .kid{font-weight:600;color:var(--kid)}
+.empty{padding-block:16px;color:var(--muted);display:none}
+section.week[data-empty="1"] .empty{display:block}
+.perm{margin-top:36px;padding:22px 22px 8px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.perm h2{font-size:19px}
+.perm ul{list-style:none;padding:0;margin:8px 0 0}
+.perm li{padding-block:10px;border-top:1px solid var(--line);display:grid;gap:2px}
+.perm li:first-child{border-top:0}
+.perm li b{font-weight:600}
+.perm li span{font-size:15px;color:var(--muted)}
+.report{margin:36px 0 0;padding:16px 22px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:15.5px;color:var(--muted)}
+.report b{color:var(--ink);font-weight:600}
+footer{margin-top:40px;font-size:14px;color:var(--muted);max-width:60ch}
+footer p{margin:0 0 6px}
+@media (max-width:480px){ .item{grid-template-columns:1fr} .when span{display:inline;margin-left:8px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Kam v Benešově</h1>
+  <p class="lede">Akce v Benešově a okolí na tento týden. Termíny si před cestou ověřte u pořadatele.</p>
+  <!-- PŘIHLÁŠENÍ K E-MAILU: sem přijde formulář Ecomailu, až bude založený seznam. Při aktualizaci obsahu nemazat. -->
+  <p class="meta">Období 7. 12. – 13. 12. 2026 · sestaveno 6. 12. 2026</p>
+</header>
+
+<div class="filters" role="group" aria-label="Filtr">
+  <div class="group" id="f-who"><span class="lab">Pro koho</span>
+    <button class="chip" data-v="all" aria-pressed="true">vše</button>
+    <button class="chip" data-v="kids" aria-pressed="false">s dětmi</button>
+  </div>
+  <div class="group" id="f-reg"><span class="lab">Kde</span>
+    <button class="chip" data-v="all" aria-pressed="true">vše</button>
+    <button class="chip" data-v="B" aria-pressed="false">Benešov</button>
+    <button class="chip" data-v="O" aria-pressed="false">okolí</button>
+  </div>
+  <div class="group" id="f-free">
+    <button class="chip" data-v="free" aria-pressed="false" id="free-only">jen zdarma</button>
+  </div>
+</div>
+
+<div id="weeks"></div>
+
+<section class="perm">
+  <h2>Kdykoli tento týden</h2>
+  <ul>
+    <li><b>Dvě výstavy v MUD</b><span>Postsvícení od Jasna studia (do 15. 1.) a Roztříštěné sedimenty Poliny Davydenko (do 17. 1.). Muzeum umění a designu, Malé náměstí 74, Benešov. Otevírací dobu a vstupné uvádí mudbenesov.cz.</span></li>
+    <li><b>Konopiště je zavřené</b><span>Zámek je od 1. prosince zavřený a otevře až v létě 2027. Park a okolí zámku jsou přístupné dál.</span></li>
+  </ul>
+</section>
+
+<p class="report"><b>Našli jste chybu nebo máte tip na akci?</b> Kontakt doplním, až web poběží na vlastní adrese.</p>
+
+<footer>
+  <p>Nezávislý web. Neprovozuje ho město Benešov ani žádná jeho organizace.</p>
+  <p>Sestavuje Petra Sládková.</p>
+</footer>
+</div>
+
+<script>
+// k: true = vhodné s dětmi; r: B Benešov / O okolí; f: true jen když je akce zdarma
+// Ručně přidané položky mají navíc m:true a e:"RRRR-MM-DD" (poslední den akce) a týdenní sběr je zachovává.
+const WEEKS = [
+ {title:"Třetí adventní týden", range:"7. 12. – 13. 12.", items:[
+  {d:"po 7. 12.",t:"16:30",n:"Vyřezávání ze dřeva se Štěpánem",u:"https://www.facebook.com/events/28981213004867735/",w:"Setkání u dřeva, které pořádají lidé z Čisté řeky Sázavy. Štěpán Zelený ukáže, jak se vyřezává.",p:"Jiřího Horáka 1697, Benešov",c:"vstupné událost neuvádí",k:false,r:"B",f:false},
+  {d:"út 8. 12.",t:"17:00",n:"Vánoční pohádka ze zahrádky aneb jak se těšili na Vánoce",u:"https://www.kicbenesov.cz/?event=vanocni-pohadka-ze-zahradky-aneb-jak-se-tesili-na-vanoce",w:"Divadlo KAPSA hraje o kapustě Gustovi, kterou chce na polévku rodina Zahrádkových i koza Víza. Ke konci se zdobí stromek a zpívají koledy. Trvá hodinu.",p:"Městské divadlo Na Poště, Tyršova 163, Benešov",c:"100 Kč",k:true,r:"B",f:false},
+  {d:"čt 10. 12.",t:"19:00",n:"Švýcarsko (Ivana Chýlková, Petr Uhlík)",u:"https://www.kicbenesov.cz/?event=svycarsko",w:"Psychologický thriller o autorce pana Ripleyho, kterou na konci života navštíví talentovaný mladík. Vstupenky přes Ticketportal.",p:"Městské divadlo Na Poště, Benešov",c:"cenu web neuvádí",k:false,r:"B",f:false},
+  {d:"čt 10. 12.",t:"19:00",n:"František Kinský a Matyáš Novák: Vánoce",u:"https://www.facebook.com/events/1690966209414001/",w:"Vyprávění Františka Kinského o vánočních zvycích a symbolech, mezi tím klavírní fantazie Matyáše Nováka.",p:"Muzeum Podblanicka, zámek Vlašim",c:"vstupenky přes muzeum, cenu událost neuvádí",k:false,r:"O",f:false},
+  {d:"pá 11. 12.",t:"10–17",n:"Swap: výměna oblečení, hraček a knih",u:"https://www.facebook.com/events/30075232565428081/",w:"Prosincová výměna věcí v dobré kondici: oblečení, hračky, knihy, bytové doplňky, textil. Co zbude, dostanou organizace, které pomáhají.",p:"Dílna Srdcem společně, Pražská 1697, Benešov",c:"vstupné událost neuvádí",k:false,r:"B",f:false},
+  {d:"pá 11. 12.",t:"od 13:00",n:"Adventní trhy na náměstí",u:"https://www.kicbenesov.cz/?event=adventni-trhy-3",w:"Páteční odpolední trhy na Masarykově náměstí. Začínají ve 13 hodin, takže se dají stihnout i cestou ze školy.",p:"Masarykovo náměstí, Benešov",c:"vstup volný",k:true,r:"B",f:true},
+  {d:"pá 11. – ne 13. 12.",t:"vždy 17:00",n:"Rodinné filmy v kině Benešov: Asterix a Obelix, Hexe",u:"https://kinoagentura.eu/",w:"V pátek a v sobotu Asterix a Obelix: Království Núbie, v neděli animovaná Hexe: Magický svět. Kino nebere karty, vezměte hotovost.",p:"Kino Benešov, Poštovní 2432",c:"140 Kč",k:true,r:"B",f:false},
+  {d:"pá 11. 12.",t:"18:00",n:"Adventní vyprávění s Františkem Kreuzmannem",u:"https://www.facebook.com/events/1432190029024268/",w:"Herec čte vánoční a předvánoční povídky, které sám napsal. Vstupenky přes GoOut.",p:"MUD, Malé náměstí 74, Benešov",c:"cenu událost neuvádí",k:false,r:"B",f:false},
+  {d:"pá 11. 12.",t:"18:00–24:00",n:"Páteční deskohraní v KoZe",u:"https://www.facebook.com/events/860479536832094/",w:"Večer deskových her, koná se každý sudý pátek. Hodí se i pro ty, komu doma chybí soupeř.",p:"Centrum KoZa, Antuškova 266, Benešov",c:"vstupné událost neuvádí",k:false,r:"B",f:false},
+  {d:"so 12. 12.",t:"8:00",n:"Přijímačky nanečisto pro deváťáky",u:"https://www.facebook.com/events/1660649292273222/",w:"Druhý termín zkušebních přijímaček. Děti si vyzkouší časový tlak skutečného testu a po něm se společně projdou řešení.",p:"ZŠ a MŠ Na Karlově 372, Benešov",c:"cenu událost neuvádí",k:true,r:"B",f:false},
+  {d:"so 12. 12.",t:"10:00",n:"Adventní běhání po Parádní cestě",u:"https://www.facebook.com/events/2381683482650300/",w:"Běžecká komunita Adventní běhání vyráží na cestu u Konopiště, které se odjakživa říkalo Parádní. Šlechta ji používala jako vyhlídkovou trasu.",p:"sraz u Lidlu, Benešov",c:"cenu událost neuvádí",k:false,r:"B",f:false},
+  {d:"so 12. 12.",t:"od 12:00",n:"Vánoční jarmark a tvoření pro děti v Náklí",u:"https://www.facebook.com/events/1150772147468161/",w:"Předvánoční odpoledne v hospůdce u tábořiště: jarmark a tvoření pro děti. Pořadatelé zvou i babičky, dědečky a sousedy.",p:"Tábořiště a hospůdka Týnec, K Náklí 509, Týnec nad Sázavou",c:"vstupné událost neuvádí",k:true,r:"O",f:false},
+  {d:"so 12. 12.",t:"17:00",n:"Tlapková patrola: Dinosauří film v kině Čerčany",u:"https://www.kinocercany.cz/",w:"Film s pejsky z Tlapkové patroly, tentokrát mezi dinosaury. Sobota v pět je dobrý čas pro menší děti.",p:"Kino Čerčany, Václavská 64",c:"cenu web neuvádí",k:true,r:"O",f:false},
+  {d:"so 12. 12.",t:"19:00",n:"Vánoční koncert – 4 hvězdy",u:"https://goout.net/cs/tynec-nad-sazavou/akce/lezeevqkk/",w:"Sobotní vánoční koncert v Týnci nad Sázavou. Vstupenky se prodávají přes GoOut.",p:"Kulturní centrum Týnec, Klusáčkova 2, Týnec nad Sázavou",c:"cenu výpis neuvádí",k:false,r:"O",f:false},
+  {d:"so 12. – ne 13. 12.",t:"10–16, poslední prohlídka v 15",n:"Adventní prohlídky hradu Český Šternberk",u:"https://hradceskysternberk.cz/",w:"Vánočně vyzdobený hrad; prohlídka vede i místnostmi, kam se běžně nechodí. Vstupenky je potřeba koupit předem, na místě se doprodávají jen zbylé.",p:"Hrad Český Šternberk, rezervace 317 855 101",c:"dospělí 300 Kč, děti 4–15 let 150 Kč",k:true,r:"O",f:false},
+  {d:"ne 13. 12.",t:"14–18",n:"Ježíškova pošta na hradě v Týnci",u:"https://www.kudyznudy.cz/akce/advent-na-hrade-v-tynci",w:"Třetí adventní neděle na hradě. Dopis Ježíškovi se dá poslat jen tuto neděli, vezměte ho s sebou. K tomu dílničky (ozdoby z drátků a korálků, malování sádrových odlitků), kvízy a výstava domácího loutkového divadla.",p:"Hrad a muzeum, Nádvoří Adama Hodějovského 48, Týnec nad Sázavou",c:"výstavy volně přístupné, vstupné na program web neuvádí",k:true,r:"O",f:false}
+ ]}
+];
+const state={who:"all",reg:"all",free:false};
+try{ Object.assign(state,JSON.parse(localStorage.getItem("kvb-filter")||"{}")); }catch(e){}
+function fits(it){
+  if(state.free && !it.f) return false;
+  if(state.reg!=="all" && it.r!==state.reg) return false;
+  if(state.who==="kids" && !it.k) return false;
+  return true;
+}
+// Proběhlé akce se skrývají samy: konec se čte z posledního data v poli d,
+// u položek bez koncového data ("od so 21. 11.", "celý týden") platí konec týdne.
+function lastDate(str){
+  const m=[...String(str||"").matchAll(/(\d{1,2})\.\s*(\d{1,2})\./g)];
+  if(!m.length) return null;
+  const now=new Date(), mo=Number(m[m.length-1][2])-1, day=Number(m[m.length-1][1]);
+  let y=now.getFullYear();
+  if(mo-now.getMonth()>6) y--; else if(now.getMonth()-mo>6) y++;
+  return new Date(y,mo,day);
+}
+function isPast(it,wkEnd){
+  const today=new Date(); today.setHours(0,0,0,0);
+  const end=/^\s*od\s/.test(it.d) ? wkEnd : (lastDate(it.d)||wkEnd);
+  return !!end && end<today;
+}
+function render(){
+  const root=document.getElementById("weeks"); root.innerHTML="";
+  const LABELS=["Tento týden","Příští týden"]; let shown=0;
+  WEEKS.forEach(wk=>{
+    const wkEnd=lastDate(wk.range);
+    const live=wk.items.filter(it=>!isPast(it,wkEnd));
+    if(!live.length) return;
+    const sec=document.createElement("section"); sec.className="week";
+    const vis=live.filter(fits);
+    sec.dataset.empty=vis.length?"0":"1";
+    sec.innerHTML=`<h2>${LABELS[shown]||wk.title}<small>${wk.range}</small></h2>`; shown++;
+    vis.forEach(it=>{
+      const el=document.createElement("div"); el.className="item";
+      el.innerHTML=`<div class="when">${it.d}${it.t?`<span>${it.t}</span>`:""}</div>
+        <div class="what"><h3><a href="${it.u}" target="_blank" rel="noopener">${it.n}</a></h3>
+        <p class="why">${it.w}</p>
+        <div class="facts"><span>${it.p}</span><span class="${it.f?"free":""}">${it.c}</span>${it.k?'<span class="kid">s dětmi</span>':""}</div></div>`;
+      sec.appendChild(el);
+    });
+    const e=document.createElement("p"); e.className="empty"; e.textContent="Pro tenhle filtr tu tento týden nic není."; sec.appendChild(e);
+    root.appendChild(sec);
+  });
+  document.querySelectorAll("#f-who .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===state.who)));
+  document.querySelectorAll("#f-reg .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===state.reg)));
+  document.getElementById("free-only").setAttribute("aria-pressed",String(state.free));
+  try{ localStorage.setItem("kvb-filter",JSON.stringify(state)); }catch(e){}
+}
+document.getElementById("f-who").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b){state.who=b.dataset.v; render();}});
+document.getElementById("f-reg").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b){state.reg=b.dataset.v; render();}});
+document.getElementById("free-only").addEventListener("click",()=>{state.free=!state.free; render();});
+render();
+</script>
+</body>
+</html>
