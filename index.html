@@ -28,6 +28,7 @@
   --blue:#8ea6ff; --blue-ink:#0c1230; --blue-bg:#1a2558; --gold:#f2c230; --gold-ink:#f6d56a;
   --free:#8fcfa8; --free-bg:#1d3a2c; --chip:#1c2552; --chip-on:#eef1fb; --chip-on-ink:#0c1230; --kid:#ff8a6b; color-scheme:dark }
 *{box-sizing:border-box}
+html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding:0 16px 64px;border-top:6px solid var(--gold)}
 .wrap{max-width:720px;margin:0 auto}
 header{padding-block:36px 20px}
@@ -68,6 +69,20 @@ section.week[data-empty="1"] .empty{display:block}
 .report b{color:var(--ink);font-weight:600}
 footer{margin-top:40px;font-size:14px;color:var(--muted);max-width:60ch}
 footer p{margin:0 0 6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tabs button{font:inherit;font-family:var(--display);font-weight:800;font-size:16px;border:2px solid var(--blue);background:var(--blue-bg);color:var(--blue);padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink)}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding-block:6px 18px}
+.cal .day{border-top:4px solid var(--line);padding-top:8px;min-width:0}
+.cal .day.has{border-top-color:var(--gold)}
+.cal .dn{font-family:var(--display);font-weight:800;font-size:14px;color:var(--muted)}
+.cal .dd{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1;margin-bottom:8px}
+.cal a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 7px;margin-bottom:5px;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.cal a.k{border-left:4px solid var(--kid)}
+.cal a:hover{border-color:var(--blue)}
+.cal a span{display:block;color:var(--muted)}
+@media (max-width:640px){ .cal{grid-template-columns:minmax(0,1fr)} .cal .day{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:0 10px} .cal .day:not(.has){display:none} .cal .dd{font-size:20px} }
 @media (max-width:480px){ .item{grid-template-columns:1fr} .when span{display:inline;margin-left:8px} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -78,14 +93,13 @@ footer p{margin:0 0 6px}
   <h1>Kam v Benešově</h1>
   <p class="lede">Akce v Benešově a okolí na tento týden. Termíny si před cestou ověřte u pořadatele.</p>
   <!-- PŘIHLÁŠENÍ K E-MAILU: sem přijde formulář Ecomailu, až bude založený seznam. Při aktualizaci obsahu nemazat. -->
+  <div class="tabs" id="f-who"><button data-v="all" aria-pressed="true">Všechno</button><button data-v="kids" aria-pressed="false">S dětmi</button></div>
   <p class="meta">Období 7. 12. – 13. 12. 2026 · sestaveno 6. 12. 2026</p>
 </header>
 
+<div class="cal" id="cal" aria-label="Týden v přehledu"></div>
+
 <div class="filters" role="group" aria-label="Filtr">
-  <div class="group" id="f-who"><span class="lab">Pro koho</span>
-    <button class="chip" data-v="all" aria-pressed="true">vše</button>
-    <button class="chip" data-v="kids" aria-pressed="false">s dětmi</button>
-  </div>
   <div class="group" id="f-reg"><span class="lab">Kde</span>
     <button class="chip" data-v="all" aria-pressed="true">vše</button>
     <button class="chip" data-v="B" aria-pressed="false">Benešov</button>
@@ -160,6 +174,31 @@ function isPast(it,wkEnd){
   const end=/^\s*od\s/.test(it.d) ? wkEnd : (lastDate(it.d)||wkEnd);
   return !!end && end<today;
 }
+// Kalendář nahoře: sedm dní prvního zobrazeného týdne; vícedenní akce se ukážou u každého svého dne.
+function dates(str){
+  const now=new Date(), out=[];
+  const txt=String(str||"").replace(/(\d{1,2})\.\s*–/g,(m,d)=>d+". X. –");
+  const all=[...txt.matchAll(/(\d{1,2})\.\s*(\d{1,2}|X)\./g)].map(m=>[Number(m[1]),m[2]]);
+  let lastMo=null; for(let i=all.length-1;i>=0;i--){ if(all[i][1]!=="X") lastMo=Number(all[i][1]); else all[i][1]=lastMo; all[i][1]=Number(all[i][1]); }
+  all.forEach(([d,mo])=>{ let y=now.getFullYear(); if(mo-1-now.getMonth()>6) y--; else if(now.getMonth()-(mo-1)>6) y++; out.push(new Date(y,mo-1,d)); });
+  return out;
+}
+function renderCal(wk){
+  const cal=document.getElementById("cal"); if(!wk){ cal.innerHTML=""; return; }
+  const r=dates(wk.range); if(r.length<2){ cal.innerHTML=""; return; }
+  const DN=["Po","Út","St","Čt","Pá","So","Ne"]; let h="";
+  for(let i=0;i<7;i++){
+    const day=new Date(r[0]); day.setDate(day.getDate()+i);
+    const its=wk.items.map((it,ix)=>({it,ix})).filter(({it})=>{
+      if(!fits(it)) return false;
+      const ds=dates(it.d); if(!ds.length) return false;
+      const a=ds[0], b=/–/.test(it.d)?ds[ds.length-1]:null;
+      return b ? (day>=a&&day<=b) : ds.some(x=>+x===+day);
+    });
+    h+=`<div class="day${its.length?" has":""}"><div><div class="dn">${DN[i]}</div><div class="dd">${day.getDate()}.</div></div><div>${its.map(({it,ix})=>`<a class="${it.k?"k":""}" href="#a${ix}">${it.n}<span>${it.t||""}</span></a>`).join("")}</div></div>`;
+  }
+  cal.innerHTML=h;
+}
 function render(){
   const root=document.getElementById("weeks"); root.innerHTML="";
   const LABELS=["Tento týden","Příští týden"]; let shown=0;
@@ -167,12 +206,13 @@ function render(){
     const wkEnd=lastDate(wk.range);
     const live=wk.items.filter(it=>!isPast(it,wkEnd));
     if(!live.length) return;
+    if(shown===0) renderCal(wk);
     const sec=document.createElement("section"); sec.className="week";
     const vis=live.filter(fits);
     sec.dataset.empty=vis.length?"0":"1";
     sec.innerHTML=`<h2>${LABELS[shown]||wk.title}<small>${wk.range}</small></h2>`; shown++;
     vis.forEach(it=>{
-      const el=document.createElement("div"); el.className="item";
+      const el=document.createElement("div"); el.className="item"; el.id="a"+wk.items.indexOf(it);
       el.innerHTML=`<div class="when">${it.d}${it.t?`<span>${it.t}</span>`:""}</div>
         <div class="what"><h3><a href="${it.u}" target="_blank" rel="noopener">${it.n}</a></h3>
         <p class="why">${it.w}</p>
