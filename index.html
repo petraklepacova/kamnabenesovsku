@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kam na Benešovsku — akce v Benešově a okolí na dva týdny dopředu</title>
-<meta name="description" content="Akce v Benešově a okolí na dva týdny dopředu: divadlo, kino, trhy, koncerty, výlety. Pro rodiny s dětmi i pro dospělé. Aktualizováno každou neděli.">
+<title>Kam na Benešovsku — akce v Benešově a okolí na tento týden</title>
+<meta name="description" content="Akce v Benešově a okolí na tento týden: divadlo, kino, trhy, koncerty, výlety. Pro rodiny s dětmi i pro dospělé. Aktualizováno každou neděli.">
 <meta property="og:title" content="Kam na Benešovsku">
-<meta property="og:description" content="Akce v Benešově a okolí na dva týdny dopředu.">
+<meta property="og:description" content="Akce v Benešově a okolí na tento týden.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
@@ -80,7 +80,7 @@ footer p{margin:0 0 6px}
 <div class="wrap">
 <header>
   <h1>Kam na Benešovsku</h1>
-  <p class="lede">Akce v Benešově a okolí na dva týdny dopředu, aktualizováno každou neděli. Termíny si před cestou ověřte u pořadatele.</p>
+  <p class="lede">Akce v Benešově a okolí na tento týden. Každou neděli aktualizuji na další týden. Termíny si před cestou ověřte u pořadatele.</p>
   <!-- PŘIHLÁŠENÍ K E-MAILU: sem přijde formulář Ecomailu, až bude založený seznam. Při aktualizaci obsahu nemazat. -->
   <div class="tabs" id="f-who"><button data-v="all" aria-pressed="true">Všechno</button><button data-v="kids" aria-pressed="false">S dětmi</button></div>
   <p class="meta">Období 7. 12. – 13. 12. 2026 · sestaveno 6. 12. 2026</p>
@@ -101,6 +101,7 @@ footer p{margin:0 0 6px}
   <ul>
     <li><b>Dvě výstavy v MUD</b><span>Postsvícení od Jasna studia (do 15. 1.) a Roztříštěné sedimenty Poliny Davydenko (do 17. 1.). Muzeum umění a designu, Malé náměstí 74, Benešov. Otevírací dobu uvádí mudbenesov.cz.</span></li>
     <li><b>Betlémy na zámku Vlašim</b><span>Výstava Vánoční čas: betlémy od soukromých sběratelů, do 3. 1. 2027. Muzeum Podblanicka, zámek Vlašim. Otevírací dobu uvádí muzeumpodblanicka.cz.</span></li>
+    <li><b>České Vánoce v klášteře Votice</b><span>Výstava o vánočních zvycích s betlémy od soukromých sběratelů, připravená s Muzeem Podblanicka, do 30. 12. Klášter Votice. Podrobnosti na <a href="https://www.mkcvotice.cz/ceske%2Dvanoce/a-1907">mkcvotice.cz</a>.</span></li>
     <li><b>Vánoční stezka knihovnou v Týnci</b><span>Stezka pro děti v týnecké knihovně a plakátová výstava o vánočních tradicích, obojí do 22. 12. Podrobnosti na knihovnatynec.cz.</span></li>
     <li><b>Konopiště je zavřené</b><span>Zámek je od 1. prosince zavřený a otevře až v létě 2027. Park a okolí zámku jsou přístupné dál.</span></li>
   </ul>
@@ -125,6 +126,7 @@ const WEEKS = [
   {d:"út 8. 12.",t:"17:00",n:"Filmový večer: Sám doma",u:"https://www.knihovna-benesov.cz/kalendar-akci#46971",w:"Vánoční komedie na obecním promítání v Poříčí. Popcorn je podle pořadatelů samozřejmostí.",p:"Poříčí nad Sázavou",k:true,r:"O"},
   {d:"út 8. 12.",t:"17:00",n:"Přednáška Po stopách staré Baktrie",u:"https://www.muzeumpodblanicka.cz/akce/po-stopach-stare-baktrie-cesti-archeologove-v-uzbekistanu-a-tadzikistanu/",w:"Jakub Havlík z Ústavu pro klasickou archeologii FF UK o tom, co čeští archeologové našli v Uzbekistánu a Tádžikistánu.",p:"Muzeum Podblanicka, zámek Vlašim",k:false,r:"O"},
   {d:"út 8. 12.",t:"19:00",n:"Vivaldi: Čtvero ročních dob (Akademie komorní hudby)",u:"https://www.muzeumpodblanicka.cz/akce/antonio-vivaldi-ctvero-rocnich-dob-akademie-komorni-hudby/",w:"Koncert Akademie komorní hudby na vlašimském zámku. Vstupenky se prodávají online přes web muzea.",p:"zámek Vlašim",k:false,r:"O"},
+  {d:"st 9. 12.",t:"17:00",n:"Asterix a Obelix: Království Núbie v kině Votice",u:"https://www.mkcvotice.cz/asterix%2Da%2Dobelix%2Dkralovstvi%2Dnubie/a-1910",w:"Animovaný rodinný film, 86 minut. Vstupenky přes web MKC Votice.",p:"Kino Votice",k:true,r:"O"},
   {d:"čt 10. 12.",t:"19:00",n:"Švýcarsko (Ivana Chýlková, Petr Uhlík)",u:"https://www.kicbenesov.cz/?event=svycarsko",w:"Psychologický thriller o autorce pana Ripleyho, kterou na konci života navštíví talentovaný mladík. Vstupenky přes Ticketportal.",p:"Městské divadlo Na Poště, Benešov",k:false,r:"B"},
   {d:"čt 10. 12.",t:"19:00",n:"František Kinský a Matyáš Novák: Vánoce",u:"https://www.facebook.com/events/1690966209414001/",w:"Vyprávění Františka Kinského o vánočních zvycích a symbolech, mezi tím klavírní fantazie Matyáše Nováka.",p:"Muzeum Podblanicka, zámek Vlašim",k:false,r:"O"},
   {d:"pá 11. 12.",t:"10–17",n:"Swap: výměna oblečení, hraček a knih",u:"https://www.facebook.com/events/30075232565428081/",w:"Prosincová výměna věcí v dobré kondici: oblečení, hračky, knihy, bytové doplňky, textil. Co zbude, dostanou organizace, které pomáhají.",p:"Dílna Srdcem společně, Pražská 1697, Benešov",k:false,r:"B"},

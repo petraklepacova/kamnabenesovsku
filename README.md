@@ -3,7 +3,7 @@
 Zdrojové soubory webu kamnabenesovsku.cz — týdenní výběr akcí v Benešově a okolí.
 
 - `index.html` — celá stránka (obsah, styly i skript v jednom souboru)
-- Obsah se aktualizuje každou neděli společným sběrem, vždy na 14 dní dopředu (dva týdenní bloky v poli `WEEKS`).
+- Obsah se aktualizuje každou neděli společným sběrem, vždy na následující týden (po–ne, jeden blok v poli `WEEKS`).
 - Stavba je stejná jako u kamsdomskolakem.cz: akce jsou v poli `WEEKS`.
 
 Pole položky: `d` den, `t` čas, `n` název, `u` odkaz, `w` popis, `p` místo (adresa, když ji známe),
@@ -18,7 +18,7 @@ Autorka: Petra Sládková
 ## Co na web patří
 
 Kultura, trhy a jarmarky, zábava, sport, výstavy, kino, divadlo, koncerty, výlety s programem.
-Patří sem i besedy, autorská čtení a přednášky. Nepatří sem: kurzy, semináře, terapeutické a „wellbeing“ akce (kakaové ceremonie, kruhy), přijímačky nanečisto.
+Patří sem i besedy, autorská čtení, přednášky a veřejné sportovní akce (zápasy, závody, běhy). Jednorázová tvořivá dílna ano, kurz (série, výuka) ne; u omezené kapacity napsat „nutná rezervace“. Nepatří sem: kurzy, semináře, terapeutické a „wellbeing“ akce (kakaové ceremonie, kruhy), přijímačky nanečisto.
 
 ## Zdroje pro týdenní sběr
 
@@ -34,6 +34,9 @@ Weby (WebFetch nebo prohlížeč):
 - Bystřice (MKIC): https://www.visitbystrice.cz
 - Městská knihovna Benešov: https://www.knihovna-benesov.cz/kultura/planovane-akce
 - Kudy z nudy (Benešov a okolí), GoOut (Týnec nad Sázavou)
+- Votice (MKC: kino, klášter, výstavy): https://www.mkcvotice.cz/ap/kdy=6 – detail akce má adresu /nazev/a-ČÍSLO; výpis někdy nenačte odkazy, pak je vzít z titulní stránky
+- KD Blaník Vlašim: https://www.kdblanik.cz
+- Sport, jen veřejné zápasy a závody (ne tréninky, ne kurzy): HC Lev Benešov https://hclevbenesov.cz/matches/MUZ (domácí zápasy na zimním stadionu Benešov)
 
 Facebook (jen v prohlížeči, Petra je přihlášená):
 - Město Benešov, záložka Události: https://www.facebook.com/mestobenesov/events – sbírá akce různých pořadatelů
