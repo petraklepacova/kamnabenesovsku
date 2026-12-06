@@ -59,3 +59,44 @@ Bez výsledku (nezkoušet): kinobenesov.cz (chybný certifikát), knihovnavlasim
 - Benešov - Akce, kam zajít – 770 členů, https://www.facebook.com/groups/Benesov.Vstupenky.Akce.kam.zajit
 - Kultura a volný čas – Benešov a okolí – 410 členů, https://www.facebook.com/groups/732174642674877
 - Maminky z Benešova a okolí (dvě skupiny), Benešov ŽIVĚ, Život v #Bene, Benešov !!!, BENEŠOVSKO SOBĚ – velikost zatím neověřená
+
+## Pořadatelé, kteří už na webu byli
+
+Pravidlo: každý pořadatel, jehož akce se jednou dostala na web, se sem při nedělním sběru dopíše a příště se jeho web nebo FB projde jako zdroj. Seznam jen přibývá, nic se z něj nemaže.
+
+Benešov:
+- KIC Benešov (divadlo Na Poště, trhy, pohádky) – kicbenesov.cz/akce
+- Muzeum umění a designu (MUD) – mudbenesov.cz, FB události
+- DDM Benešov – akce v kalendáři benesov-city.cz (štítek Dětské akce)
+- ZUŠ Josefa Suka Benešov – zusbenesov.cz, Aktuality
+- MZ Dance Team Střední Čechy – mzdanceteam.cz
+- Pěvecký sbor benešovských učitelek – přes benesov-city.cz
+- Mezigenerační výtvarná dílna Srdcem společně (Swap, dílny) – FB
+- Čistá řeka Sázava (dílny pro veřejnost) – FB
+- KoZa, Antuškova 266 (deskohraní) – FB
+- Kavárna Čas na kávu (ochutnávky) – FB
+- Parádní cesta (adventní běhání) – FB
+- Kino Benešov – kinoagentura.eu/kino-benesov
+- MC Hvězdička – hvezdicka.info/aktuality
+- HC Lev Benešov – hclevbenesov.cz/matches/MUZ
+- Zámek Konopiště – zamek-konopiste.cz/cs/akce
+
+Okolí:
+- Muzeum Podblanicka, zámek Vlašim – muzeumpodblanicka.cz/akce
+- Město Vlašim (ZUŠ Vlašim, sbor DECH, KC Zahrada, Krok za krokem) – mesto-vlasim.cz/kalendar-akci
+- ČSOP Vlašim, Podblanické ekocentrum – csopvlasim.cz
+- KD Blaník Vlašim – kdblanik.cz
+- MKC Votice (kino, klášter) – mkcvotice.cz
+- Bystřice, MKIC – visitbystrice.cz
+- Hrad a muzeum Týnec, knihovna Týnec – hradtynec.cz, knihovnatynec.cz
+- Kulturní centrum Týnec – kctynec.cz, GoOut
+- Město Týnec (stezka se skřítkem) – mestotynec.cz/kalendar-akci
+- Hospůdka V Náklí, Týnec – FB
+- Odlochovice – FB
+- Zámek Třebešice – FB
+- Hrad Český Šternberk – hradceskysternberk.cz/novinky
+- Kino Čerčany – kinocercany.cz
+- Hospic Dobrého Pastýře Čerčany (TŘI z.ú.) – přes kalendář Posázaví
+- Obec Poříčí nad Sázavou – přes kalendář Posázaví
+- Procity Rock (zábavy v okolí) – procity-rock.cz, kalendář Posázaví
+- Město Neveklov, infocentrum – neveklov.cz/mesto/kalendar-akci
