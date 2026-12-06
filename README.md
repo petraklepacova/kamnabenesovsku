@@ -18,7 +18,7 @@ Autorka: Petra Sládková
 ## Co na web patří
 
 Kultura, trhy a jarmarky, zábava, sport, výstavy, kino, divadlo, koncerty, výlety s programem.
-Nepatří sem: kurzy, semináře, besedy a přednášky pro rodiče, terapeutické a „wellbeing“ akce (kakaové ceremonie, kruhy), přijímačky nanečisto.
+Patří sem i besedy, autorská čtení a přednášky. Nepatří sem: kurzy, semináře, terapeutické a „wellbeing“ akce (kakaové ceremonie, kruhy), přijímačky nanečisto.
 
 ## Zdroje pro týdenní sběr
 
