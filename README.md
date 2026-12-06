@@ -3,7 +3,7 @@
 Zdrojové soubory webu kamnabenesovsku.cz — týdenní výběr akcí v Benešově a okolí.
 
 - `index.html` — celá stránka (obsah, styly i skript v jednom souboru)
-- Obsah se aktualizuje jednou týdně společným sběrem.
+- Obsah se aktualizuje každou neděli společným sběrem, vždy na 14 dní dopředu (dva týdenní bloky v poli `WEEKS`).
 - Stavba je stejná jako u kamsdomskolakem.cz: akce jsou v poli `WEEKS`.
 
 Pole položky: `d` den, `t` čas, `n` název, `u` odkaz, `w` popis, `p` místo (adresa, když ji známe),
