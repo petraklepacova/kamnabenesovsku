@@ -1,6 +1,6 @@
-# Kam v Benešově
+# Kam na Benešovsku
 
-Zdrojové soubory webu kamvbenesove.cz — týdenní výběr akcí v Benešově a okolí.
+Zdrojové soubory webu kamnabenesovsku.cz — týdenní výběr akcí v Benešově a okolí.
 
 - `index.html` — celá stránka (obsah, styly i skript v jednom souboru)
 - Obsah se aktualizuje jednou týdně společným sběrem.
