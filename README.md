@@ -48,7 +48,7 @@ Facebook (jen v prohlížeči, Petra je přihlášená):
 - Skupina KAM V BENEŠOVĚ, Události: https://www.facebook.com/groups/446578629176948/events
 - Skupina Události Benešov a okolí, Události: https://www.facebook.com/groups/benesov.udalosti/events
 - Doporučené události pod každou otevřenou FB událostí (tak se našly Odlochovice a Třebešice)
-- MC Hvězdička: https://www.facebook.com/MCHvezdicka/events (málo akcí, stačí jednou za měsíc)
+- MC Hvězdička: jednorázové akce (besedy, všechnohraní, pohádky) na https://www.hvezdicka.info/aktuality/ , online besedy jen na FB https://www.facebook.com/MCHvezdicka/events ; kroužky a kurzy nebrat
 
 Bez výsledku (nezkoušet): kinobenesov.cz (chybný certifikát), knihovnavlasim.cz, FB stránky Kino Benešov a Kino Neveklov (neaktualizují události), vyhledávání FB událostí podle názvu obce.
 
